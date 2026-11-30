@@ -12,7 +12,6 @@ import {
 } from '../features/export/presets';
 import { history, type HistoryState } from './history';
 
-export const MAX_SELECTION_MS = 30_000;
 export const DEFAULT_SELECTION_MS = 5_000;
 export const DEFAULT_FPS = 15;
 export const FPS_OPTIONS = [5, 10, 12, 15, 20, 25, 30] as const;

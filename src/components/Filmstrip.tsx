@@ -26,7 +26,8 @@ export interface FilmstripProps {
   durationMs: number;
   startMs: number;
   endMs: number;
-  maxSelectionMs: number;
+  /** Longest selection allowed; unlimited when omitted. */
+  maxSelectionMs?: number;
   minSelectionMs?: number;
   height?: number;
   speed: number;
@@ -53,7 +54,7 @@ export const Filmstrip = memo(function FilmstripImpl(props: FilmstripProps) {
     durationMs,
     startMs,
     endMs,
-    maxSelectionMs,
+    maxSelectionMs = Infinity,
     minSelectionMs = 200,
     height = 56,
     speed,

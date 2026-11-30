@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from '../components/SafeAreaView';
 import Video from 'react-native-video';
+import GifPreview from '../../specs/GifPreviewNativeComponent';
 import { Button, IconButton } from '../components/Button';
 import {
   IconBack,
@@ -24,6 +25,13 @@ import { GifMaker, friendlyMessage } from '../native/gifMaker';
 import { useProjectStore } from '../store/projectStore';
 import type { ScreenProps } from '../navigation/types';
 import { color, font, radius } from '../theme';
+
+/**
+ * <Image> (Fresco) refuses GIFs above a fixed width × height × frames total and shows nothing, so
+ * long or full-size exports play in the platform's streaming decoder instead (Android 9+).
+ */
+const NATIVE_GIF_PLAYER =
+  Platform.OS === 'android' && Number(Platform.Version) >= 28;
 
 async function ensureLegacyWritePermission(): Promise<boolean> {
   if (Platform.OS !== 'android' || Number(Platform.Version) > 28) return true;
@@ -104,6 +112,19 @@ export default function DoneScreen({ navigation }: ScreenProps<'Done'>) {
             muted
             accessibilityLabel="Exported video"
           />
+        ) : NATIVE_GIF_PLAYER ? (
+          <View
+            style={[
+              styles.media,
+              styles.clip,
+              { aspectRatio: result.width / result.height },
+            ]}
+            accessible
+            accessibilityRole="image"
+            accessibilityLabel="Exported GIF"
+          >
+            <GifPreview path={result.path} style={StyleSheet.absoluteFill} />
+          </View>
         ) : (
           <Image
             source={{ uri }}
@@ -173,6 +194,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     backgroundColor: color.surface,
   },
+  clip: { overflow: 'hidden' },
   info: {
     fontFamily: font.medium,
     fontSize: 14,

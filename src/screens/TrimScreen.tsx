@@ -13,7 +13,7 @@ import { Filmstrip } from '../components/Filmstrip';
 import { ICON_STROKE, IconPlay, IconX } from '../components/icons';
 import { TopBar } from '../components/TopBar';
 import { useToast } from '../components/Toast';
-import { MAX_SELECTION_MS, useProjectStore } from '../store/projectStore';
+import { useProjectStore } from '../store/projectStore';
 import { STRIP_DP, useThumbnails } from '../features/studio/useThumbnails';
 import { deleteDraft, loadDraft } from '../features/drafts/drafts';
 import type { ScreenProps } from '../navigation/types';
@@ -90,10 +90,6 @@ export default function TrimScreen({ navigation }: ScreenProps<'Trim'>) {
       setTrim(startMs, endMs);
     },
     [setTrim],
-  );
-  const onLimit = useCallback(
-    () => toast.show('GIFs can be up to 30 seconds'),
-    [toast],
   );
 
   const close = useCallback(() => navigation.goBack(), [navigation]);
@@ -193,14 +189,12 @@ export default function TrimScreen({ navigation }: ScreenProps<'Trim'>) {
           durationMs={source.durationMs}
           startMs={trim.startMs}
           endMs={trim.endMs}
-          maxSelectionMs={MAX_SELECTION_MS}
           height={STRIP_DP}
           speed={speed}
           fps={fps}
           onChange={onChange}
           onScrub={onScrub}
           onScrubEnd={onScrubEnd}
-          onLimit={onLimit}
           playheadMs={playhead}
         />
       </View>

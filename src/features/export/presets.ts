@@ -1,6 +1,6 @@
 import type { CropRectN } from '../../lib/timeline';
 
-export type PresetId = 'sticker' | 'chat' | 'hd' | 'custom';
+export type PresetId = 'sticker' | 'chat' | 'hd' | 'original' | 'custom';
 export type ExportFormat = 'gif' | 'mp4';
 export type ColorCount = 32 | 64 | 128 | 256;
 export type Mp4Quality = 'low' | 'medium' | 'high';
@@ -20,6 +20,12 @@ export interface GifPreset {
   fpsCap: number | null;
   colors: ColorCount;
 }
+
+/**
+ * Requested width meaning "the source's own size": the output never upscales past the crop
+ * (outputSize), so this resolves to the cropped source width. Native accepts widths up to 4096.
+ */
+export const ORIGINAL_WIDTH = 4096;
 
 export const GIF_PRESETS: readonly GifPreset[] = [
   {
@@ -46,12 +52,20 @@ export const GIF_PRESETS: readonly GifPreset[] = [
     fpsCap: null,
     colors: 256,
   },
+  {
+    id: 'original',
+    title: 'Original',
+    subtitle: 'Source size · 256 colors',
+    width: ORIGINAL_WIDTH,
+    fpsCap: null,
+    colors: 256,
+  },
 ];
 
 export const DEFAULT_PRESET: PresetId = 'chat';
 export const CUSTOM_WIDTH = { min: 160, max: 1080, step: 16 } as const;
 export const COLOR_OPTIONS: readonly ColorCount[] = [32, 64, 128, 256];
-export const MP4_WIDTHS = [480, 720, 1080] as const;
+export const MP4_WIDTHS = [480, 720, 1080, ORIGINAL_WIDTH] as const;
 
 export interface CustomGif {
   width: number;

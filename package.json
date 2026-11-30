@@ -63,7 +63,7 @@
   },
   "codegenConfig": {
     "name": "GifMakerSpec",
-    "type": "modules",
+    "type": "all",
     "jsSrcsDir": "specs",
     "android": {
       "javaPackageName": "com.gifmagic.app.gifmaker"

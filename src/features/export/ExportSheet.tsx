@@ -17,6 +17,7 @@ import { CustomPanel } from './CustomPanel';
 import {
   GIF_PRESETS,
   MP4_WIDTHS,
+  ORIGINAL_WIDTH,
   type ExportFormat,
   type Mp4Quality,
   type PresetId,
@@ -30,7 +31,13 @@ const FORMAT_OPTIONS = [
   { value: 'gif' as ExportFormat, label: 'GIF' },
   { value: 'mp4' as ExportFormat, label: 'MP4' },
 ];
-const MP4_WIDTH_SEG = MP4_WIDTHS.map(w => ({ value: w, label: `${w}p` }));
+const MP4_WIDTH_SEG = MP4_WIDTHS.map(w => ({
+  value: w,
+  label: w === ORIGINAL_WIDTH ? 'Original' : `${w}p`,
+}));
+// Three compact presets on one row; Original shares the second row with Custom.
+const COMPACT_PRESETS = GIF_PRESETS.filter(p => p.id !== 'original');
+const ORIGINAL_PRESET = GIF_PRESETS.find(p => p.id === 'original')!;
 const QUALITY_SEG: { value: Mp4Quality; label: string }[] = [
   { value: 'low', label: 'Small' },
   { value: 'medium', label: 'Balanced' },
@@ -144,7 +151,7 @@ export default function ExportSheet({
         {format === 'gif' ? (
           <>
             <View style={styles.cards}>
-              {GIF_PRESETS.map(p => (
+              {COMPACT_PRESETS.map(p => (
                 <PresetCard
                   key={p.id}
                   title={p.title}
@@ -154,12 +161,20 @@ export default function ExportSheet({
                 />
               ))}
             </View>
-            <PresetCard
-              title="Custom"
-              subtitle="Width, fps, colors, dithering, loop"
-              selected={preset === 'custom'}
-              onPress={() => choose('custom')}
-            />
+            <View style={styles.cards}>
+              <PresetCard
+                title={ORIGINAL_PRESET.title}
+                subtitle={ORIGINAL_PRESET.subtitle}
+                selected={preset === 'original'}
+                onPress={() => choose('original')}
+              />
+              <PresetCard
+                title="Custom"
+                subtitle="Width, fps, colors, dithering, loop"
+                selected={preset === 'custom'}
+                onPress={() => choose('custom')}
+              />
+            </View>
             {preset === 'custom' ? <CustomPanel /> : null}
           </>
         ) : (

@@ -22,6 +22,20 @@ describe('presets', () => {
     expect(effectiveFps(10, presetById('sticker'))).toBe(10);
     expect(effectiveFps(30, presetById('hd'))).toBe(30);
   });
+  it('original keeps the source size, or the crop when cropped', () => {
+    const w = presetById('original').width;
+    expect(outputSize(1920, 1080, null, w)).toEqual({
+      width: 1920,
+      height: 1080,
+    });
+    expect(
+      outputSize(1920, 1080, { x: 0, y: 0, w: 0.5, h: 1 }, w),
+    ).toEqual({ width: 960, height: 1080 });
+    expect(mp4OutputSize(3840, 2160, null, w)).toEqual({
+      width: 3840,
+      height: 2160,
+    });
+  });
 });
 
 import {
